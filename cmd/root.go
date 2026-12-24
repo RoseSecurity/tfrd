@@ -37,6 +37,9 @@ func init() {
 	// Disable auto-generated string from documentation so that documentation is cleanly built and updated
 	rootCmd.DisableAutoGenTag = true
 
+	// Disable command sorting so that commands are displayed in the order they are added
+	cobra.EnableCommandSorting = false
+
 	rootCmd.Flags().StringVarP(&file, "file", "f", "", "analyze a single .tf file instead of every .tf in the directory")
 	rootCmd.Flags().StringVarP(&resource, "resource", "r", "", "only analyze resources of this type (e.g. aws_instance) or address (aws_instance.web)")
 	rootCmd.Flags().BoolVarP(&includeComputed, "include-computed", "c", false, "also report read-only (computed-only) attributes")
